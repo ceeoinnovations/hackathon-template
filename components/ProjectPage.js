@@ -83,6 +83,7 @@ export function GetMediaArr(videoString, imageString){
             },
             thumb: GetVideoURL(videoString)
         };
+        if (videoString.includes("drive.google.com")) obj = {src: GetVideoURL(videoString).replace("uc?id=", "file/d/") + "/preview", iframe: true, thumb: obj.thumb};
 
         // mediaString = videoString.concat("," + imageString);
         // videoObj.video.source.src.Value = GetVideoURL(videoString);
